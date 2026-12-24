@@ -42,6 +42,13 @@
     </select>
     <label class="steuer-label zoom-label" for="zoomRange">Zoom <output id="zoomValue" for="zoomRange">70%</output></label>
     <input id="zoomRange" type="range" min="1" max="100" value="70" step="1">
+    <div class="music-controls" role="group" aria-label="Music controls">
+      <button type="button" id="musicPlay" title="Play" aria-label="Play">▶ Play</button>
+      <button type="button" id="musicPause" title="Pause" aria-label="Pause">⏸ Pause</button>
+      <button type="button" id="musicPrevious" title="Previous" aria-label="Previous">⏮ Previous</button>
+      <button type="button" id="musicNext" title="Next" aria-label="Next">⏭ Next</button>
+      <button type="button" id="musicStop" title="Stop" aria-label="Stop">⏹ Stop</button>
+    </div>
     <label class="steuer-label" for="volumeRange">Volume <output id="volumeValue" for="volumeRange">60%</output></label>
     <input id="volumeRange" type="range" min="0" max="100" value="60" step="1">
   </div>
@@ -61,7 +68,7 @@
   </div>
 
   <!-- Rahmen 2: festes Bild für alle Besucher -> data-bild="bild2.gif" -->
-  <div class="rahmen" data-bild="Bild.gif" data-id="bild2">
+  <div class="rahmen" data-bild="01st Century_4K_4096x4096.webp" data-id="bild2">
     <label class="flaeche" tabindex="0">
       <input type="file" accept=".png,.gif,.bmp,.jpg,.jpeg,image/png,image/gif,image/bmp,image/jpeg">
       <span class="hinweis"><b data-i18n="upload2">Prześlij zdjęcie 2</b><span data-i18n="dropHint">Kliknij lub przeciągnij tutaj obraz</span><br>PNG · GIF · BMP · JPG</span>
@@ -493,7 +500,7 @@ document.querySelectorAll('.rahmen').forEach(rahmen => {
   setLanguage(langSelect.value);
   setZoom(zoom.value);
 
-  // Hintergrundmusik aus dem GitHub-Unterordner "music".
+  // Musik aus dem GitHub-Unterordner "music".
   const musicTracks = [
     "music/01%20GOLEC%20uORKIESTRA%20-%20CICHA_NOC.mp3",
     "music/02%20Piotr%20Rubik%20-%20Bia%C5%82y%20%C5%9Anieg.mp3"
@@ -501,9 +508,21 @@ document.querySelectorAll('.rahmen').forEach(rahmen => {
   const backgroundMusic = new Audio();
   const volumeRange = document.getElementById("volumeRange");
   const volumeValue = document.getElementById("volumeValue");
+  const playButton = document.getElementById("musicPlay");
+  const pauseButton = document.getElementById("musicPause");
+  const previousButton = document.getElementById("musicPrevious");
+  const nextButton = document.getElementById("musicNext");
+  const stopButton = document.getElementById("musicStop");
   let musicIndex = 0;
   let pauseTimer = null;
   let musicStarted = false;
+
+  function clearTrackTimer() {
+    if (pauseTimer !== null) {
+      clearTimeout(pauseTimer);
+      pauseTimer = null;
+    }
+  }
 
   function setVolume(value) {
     const percent = Math.max(0, Math.min(100, Number(value)));
@@ -511,35 +530,70 @@ document.querySelectorAll('.rahmen').forEach(rahmen => {
     volumeValue.textContent = percent + "%";
   }
 
-  function playCurrentTrack() {
+  function playCurrentTrack(fromStart = true) {
+    clearTrackTimer();
+    if (fromStart) backgroundMusic.currentTime = 0;
     backgroundMusic.src = musicTracks[musicIndex];
     backgroundMusic.load();
     backgroundMusic.play().then(() => {
       musicStarted = true;
-    }).catch(() => {
-      // Browser können Autoplay mit Ton blockieren. Beim ersten Nutzerkontakt erneut starten.
-      musicStarted = false;
-    });
+    }).catch(() => { musicStarted = false; });
+  }
+
+  function playMusic() {
+    clearTrackTimer();
+    if (!backgroundMusic.src) {
+      playCurrentTrack(true);
+      return;
+    }
+    backgroundMusic.play().then(() => {
+      musicStarted = true;
+    }).catch(() => { musicStarted = false; });
+  }
+
+  function pauseMusic() {
+    clearTrackTimer();
+    backgroundMusic.pause();
+    musicStarted = false;
+  }
+
+  function previousTrack() {
+    musicIndex = (musicIndex - 1 + musicTracks.length) % musicTracks.length;
+    playCurrentTrack(true);
+  }
+
+  function nextTrack() {
+    musicIndex = (musicIndex + 1) % musicTracks.length;
+    playCurrentTrack(true);
+  }
+
+  function stopMusic() {
+    clearTrackTimer();
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicStarted = false;
   }
 
   backgroundMusic.addEventListener("ended", () => {
-    clearTimeout(pauseTimer);
+    clearTrackTimer();
     pauseTimer = setTimeout(() => {
       musicIndex = (musicIndex + 1) % musicTracks.length;
-      playCurrentTrack();
+      playCurrentTrack(true);
     }, 2000);
   });
 
+  playButton.addEventListener("click", playMusic);
+  pauseButton.addEventListener("click", pauseMusic);
+  previousButton.addEventListener("click", previousTrack);
+  nextButton.addEventListener("click", nextTrack);
+  stopButton.addEventListener("click", stopMusic);
   volumeRange.addEventListener("input", () => setVolume(volumeRange.value));
   setVolume(volumeRange.value);
-  playCurrentTrack();
 
+  // Autoplay-Versuch beim Öffnen. Browser können automatisches Abspielen mit Ton blockieren.
+  playCurrentTrack(true);
   function retryMusicAfterInteraction() {
-    if (!musicStarted && backgroundMusic.paused) {
-      backgroundMusic.play().then(() => {
-        musicStarted = true;
-      }).catch(() => {});
-    }
+    if (!musicStarted && backgroundMusic.paused) playMusic();
     window.removeEventListener("pointerdown", retryMusicAfterInteraction);
     window.removeEventListener("keydown", retryMusicAfterInteraction);
   }

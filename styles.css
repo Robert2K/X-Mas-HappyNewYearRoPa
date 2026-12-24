@@ -136,3 +136,35 @@ input[type=file]{display:none}
 /* Lautstärkeregler neben Zoom */
 #volumeRange{width:min(150px,30vw);accent-color:#e7c46d}
 #volumeValue{display:inline-block;min-width:42px;font-weight:bold}
+
+/* Music playback controls placed between Zoom and Volume */
+.music-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 8px;
+}
+.music-controls button {
+  border: 1px solid rgba(255, 220, 150, .8);
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: #fff7df;
+  background: rgba(25, 18, 12, .82);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.music-controls button:hover,
+.music-controls button:focus-visible {
+  background: rgba(120, 72, 25, .95);
+  outline: 2px solid #f5d58a;
+  outline-offset: 2px;
+}
+#volumeRange { width: min(150px, 30vw); accent-color: #e7c46d; }
+#volumeValue { display: inline-block; min-width: 42px; font-weight: bold; }
+@media (max-width: 760px) {
+  .music-controls { flex-basis: 100%; order: 5; }
+}
