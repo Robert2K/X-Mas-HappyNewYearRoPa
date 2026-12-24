@@ -132,3 +132,7 @@ input[type=file]{display:none}
 
 
 /* Mały telewizor w śniegu obok drogowskazu */
+
+/* Lautstärkeregler neben Zoom */
+#volumeRange{width:min(150px,30vw);accent-color:#e7c46d}
+#volumeValue{display:inline-block;min-width:42px;font-weight:bold}

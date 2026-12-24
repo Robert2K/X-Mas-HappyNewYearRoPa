@@ -42,6 +42,8 @@
     </select>
     <label class="steuer-label zoom-label" for="zoomRange">Zoom <output id="zoomValue" for="zoomRange">70%</output></label>
     <input id="zoomRange" type="range" min="1" max="100" value="70" step="1">
+    <label class="steuer-label" for="volumeRange">Volume <output id="volumeValue" for="volumeRange">60%</output></label>
+    <input id="volumeRange" type="range" min="0" max="100" value="60" step="1">
   </div>
 </header>
 
@@ -490,6 +492,59 @@ document.querySelectorAll('.rahmen').forEach(rahmen => {
   langSelect.value = translations[savedLanguage] ? savedLanguage : "pl";
   setLanguage(langSelect.value);
   setZoom(zoom.value);
+
+  // Hintergrundmusik aus dem GitHub-Unterordner "music".
+  const musicTracks = [
+    "music/01%20GOLEC%20uORKIESTRA%20-%20CICHA_NOC.mp3",
+    "music/02%20Piotr%20Rubik%20-%20Bia%C5%82y%20%C5%9Anieg.mp3"
+  ];
+  const backgroundMusic = new Audio();
+  const volumeRange = document.getElementById("volumeRange");
+  const volumeValue = document.getElementById("volumeValue");
+  let musicIndex = 0;
+  let pauseTimer = null;
+  let musicStarted = false;
+
+  function setVolume(value) {
+    const percent = Math.max(0, Math.min(100, Number(value)));
+    backgroundMusic.volume = percent / 100;
+    volumeValue.textContent = percent + "%";
+  }
+
+  function playCurrentTrack() {
+    backgroundMusic.src = musicTracks[musicIndex];
+    backgroundMusic.load();
+    backgroundMusic.play().then(() => {
+      musicStarted = true;
+    }).catch(() => {
+      // Browser können Autoplay mit Ton blockieren. Beim ersten Nutzerkontakt erneut starten.
+      musicStarted = false;
+    });
+  }
+
+  backgroundMusic.addEventListener("ended", () => {
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(() => {
+      musicIndex = (musicIndex + 1) % musicTracks.length;
+      playCurrentTrack();
+    }, 2000);
+  });
+
+  volumeRange.addEventListener("input", () => setVolume(volumeRange.value));
+  setVolume(volumeRange.value);
+  playCurrentTrack();
+
+  function retryMusicAfterInteraction() {
+    if (!musicStarted && backgroundMusic.paused) {
+      backgroundMusic.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {});
+    }
+    window.removeEventListener("pointerdown", retryMusicAfterInteraction);
+    window.removeEventListener("keydown", retryMusicAfterInteraction);
+  }
+  window.addEventListener("pointerdown", retryMusicAfterInteraction, { once: true });
+  window.addEventListener("keydown", retryMusicAfterInteraction, { once: true });
 })();
 </script>
 
