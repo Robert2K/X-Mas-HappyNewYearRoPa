@@ -1,0 +1,134 @@
+/* Weihnachts-Glückwunschseite – styles.css */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;background:#000;color:#fff;font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+
+/* Himmel (Polarlichter, Sterne, Kometen) und Schneefall */
+#himmel,#schnee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#himmel{z-index:0}
+#schnee{z-index:4}
+
+/* Landschaft */
+#szene{position:fixed;left:0;bottom:0;width:100%;height:100vh;z-index:1;overflow:visible;pointer-events:none}
+
+/* Kopfbereich: mehrsprachiger Flowtext sowie Sprache und Zoom */
+#seitenkopf{position:relative;z-index:5;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 16px 0}
+#flowtext{width:min(63vw,75vh);overflow:hidden;white-space:nowrap;text-align:center;color:#fff6dc;font-family:Arial,sans-serif;font-size:var(--flow-font-size,23.35px);font-weight:bold;text-shadow:0 0 8px #ffd978,0 0 20px #2fe0c0;padding:9px;border:3px solid transparent;border-radius:14px;background:linear-gradient(#071522,#071522) padding-box,linear-gradient(135deg,#8a6420,#ffe9a8 25%,#b8862b 50%,#fff1bd 75%,#7a5518) border-box;box-shadow:0 0 18px rgba(60,255,200,.35),0 0 35px rgba(140,80,255,.25),0 10px 28px #000}
+#flowtext span{display:inline-block;padding-left:100%;animation:flow-marquee 70s linear infinite}
+@keyframes flow-marquee{0%{transform:translateX(0)}100%{transform:translateX(-200%)}}
+.steuerung{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;width:100%;font-family:Arial,sans-serif}
+.steuer-label{font-size:14px;color:#fff6dc}
+#languageSelect{max-width:210px;padding:6px 9px;border:1px solid #25d9bd;border-radius:6px;background:#000;color:#55f2c8;font-size:14px;text-shadow:0 0 5px #25e6a8,0 0 10px #24cfe0,0 0 15px #8a4dff;box-shadow:0 0 8px rgba(37,230,168,.35),0 0 14px rgba(138,77,255,.2)}
+#languageSelect option{background:#000;color:#42e8bf;text-shadow:0 0 5px #24d9b8,0 0 9px #8a4dff}
+#zoomRange{width:min(220px,42vw);accent-color:#e7c46d}
+#zoomValue{display:inline-block;min-width:42px;font-weight:bold}
+main{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.6vh;padding:2vh 12px 0}
+h1{font-size:clamp(28px,min(4.6vw,7vh),76px);font-weight:normal;font-style:italic;text-align:center;
+  color:#fff6dc;text-shadow:0 0 8px #ffd978,0 0 26px #2fe0c0,0 0 52px #8a4dff}
+
+/* Die zwei Bilderrahmen */
+.rahmen{position:relative;width:min(63vw,75vh);height:min(48vh,45vw);min-width:0;min-height:0;
+  padding:9px;border-radius:14px;
+  background:linear-gradient(135deg,#8a6420,#ffe9a8 25%,#b8862b 50%,#fff1bd 75%,#7a5518);
+  box-shadow:0 0 18px rgba(60,255,200,.45),0 0 44px rgba(140,80,255,.35),0 10px 28px #000}
+.flaeche{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden;
+  background:rgba(4,12,24,.82);border:2px solid #5a3d0d;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;text-align:center}
+.flaeche:hover,.flaeche.ziehen{background:rgba(20,60,70,.9)}
+.flaeche:focus-visible{outline:3px solid #6fffe0;outline-offset:-5px}
+.flaeche img{width:100%;height:100%;object-fit:contain;display:none}
+.hinweis{padding:10px;font-size:clamp(13px,1.1vw,17px);line-height:1.5;color:#dff}
+.hinweis b{display:block;font-size:1.25em;color:#ffe9a8}
+.rahmen.voll img{display:block}
+.rahmen.voll .hinweis{display:none}
+.weg{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;border:2px solid #ffe9a8;
+  background:#a3121f;color:#fff;font-size:17px;cursor:pointer;display:none}
+.rahmen.voll .weg{display:block}
+input[type=file]{display:none}
+
+/* Animationen in der Szene */
+.rauch circle{fill:#c9d2de;opacity:0;animation:rauch 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.rauch circle:nth-child(2){animation-delay:-1s}
+.rauch circle:nth-child(3){animation-delay:-2s}
+.rauch circle:nth-child(4){animation-delay:-3s}
+.rauch circle:nth-child(5){animation-delay:-4s}
+.rauch circle:nth-child(6){animation-delay:-5s}
+@keyframes rauch{
+  0%{transform:translate(0,0) scale(.5);opacity:0}
+  12%{opacity:.75}
+  100%{transform:translate(-85px,-210px) scale(3.2);opacity:0}
+}
+.flamme{animation:flackern .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.flamme.zwei{animation-duration:.3s}
+@keyframes flackern{from{transform:scale(1,.85) skewX(-4deg)}to{transform:scale(.92,1.12) skewX(4deg)}}
+.licht{animation:blinken 1.6s ease-in-out infinite alternate}
+.licht:nth-of-type(3n){animation-delay:-.5s}
+.licht:nth-of-type(3n+1){animation-delay:-1.1s}
+@keyframes blinken{from{opacity:.35}to{opacity:1}}
+.elf{animation:huepfen 1.8s ease-in-out infinite}
+.elf.b{animation-delay:-.6s}
+.elf.c{animation-delay:-1.2s}
+@keyframes huepfen{0%,100%{translate:0 0}50%{translate:0 -5px}}
+
+/* Hochformat und kleine Bildschirme: Rahmen oben, Haus darunter */
+@media (max-aspect-ratio:5/4),(max-width:900px),(max-height:560px){
+  #szene{position:relative;display:block;width:100%;height:auto;margin-top:6vh;overflow:visible}
+  main{align-items:center;width:100%;padding-left:12px;padding-right:12px}
+  .rahmen{width:min(96vw,660px);height:min(80vw,480px);min-width:0;min-height:0;margin-left:auto;margin-right:auto}
+  #flowtext{width:min(96vw,660px);max-width:100%}
+  .hinweis{font-size:15px}
+}
+
+@media (max-width:600px){
+  #seitenkopf{padding:10px 8px 0;gap:8px}
+  #flowtext{width:min(92vw,660px);max-width:100%}
+  .steuerung{gap:7px}
+  #languageSelect{max-width:175px}
+  #zoomRange{width:38vw}
+  main{padding-top:1.5vh}
+  .rahmen{width:min(92vw,660px);height:min(64vw,440px);padding:7px}
+}
+
+
+/* Footer: gut lesbar, passend zum Nordlicht-Design */
+#seitenfuss{
+  position:relative;z-index:5;width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:7px;padding:18px 12px 22px;
+  color:#fff6dc;font:16px/1.45 Arial,sans-serif;text-align:center;
+  text-shadow:0 0 7px rgba(47,224,192,.65),0 0 12px rgba(138,77,255,.45)
+}
+#seitenfuss a{color:#7fffe0;font-weight:bold;text-decoration:underline}
+#seitenfuss a:hover{color:#ffe9a8}
+#topLink{text-decoration:none!important}
+@media (max-width:600px){
+  #seitenfuss{font-size:15px;padding:16px 10px 20px}
+}
+
+
+/* Rodzinny spis lokalizacji – pod sceną, przed stopką */
+#family-locations{
+  position:relative;z-index:5;width:min(94vw,1100px);margin:28px auto 8px;padding:20px;
+  border:2px solid transparent;border-radius:16px;
+  background:linear-gradient(rgba(5,16,32,.94),rgba(5,16,32,.94)) padding-box,
+             linear-gradient(135deg,#8a6420,#ffe9a8 25%,#b8862b 50%,#fff1bd 75%,#7a5518) border-box;
+  box-shadow:0 0 18px rgba(60,255,200,.25),0 0 35px rgba(140,80,255,.2);
+  font-family:Arial,sans-serif;
+}
+#family-locations h2{
+  margin:0 0 16px;text-align:center;color:#fff6dc;font: bold clamp(22px,3vw,30px)/1.2 Georgia,serif;
+  text-shadow:0 0 8px #2fe0c0,0 0 18px #8a4dff;
+}
+.location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.location-card{
+  min-width:0;padding:13px;border:1px solid rgba(95,235,215,.42);border-radius:10px;
+  background:rgba(20,35,62,.78);box-shadow:inset 0 0 14px rgba(80,180,210,.08);
+}
+.location-card h3{margin:0 0 7px;color:#ffe9a8;font-size:15px;line-height:1.35}
+.location-card p{color:#dff;font-size:14px;line-height:1.5}
+@media(max-width:760px){
+  #family-locations{width:calc(100% - 20px);margin:22px auto 8px;padding:14px}
+  .location-grid{grid-template-columns:1fr;gap:9px}
+  .location-card{padding:12px}
+}
+
+
+/* Mały telewizor w śniegu obok drogowskazu */

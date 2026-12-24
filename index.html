@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesołych Świąt z Bieguna Północnego</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="himmel" aria-hidden="true"></canvas>
+
+<header id="seitenkopf">
+  <div id="flowtext" aria-label="Świąteczne życzenia">
+    <span id="flowtextText">Wesołych Świąt życzą Robert i Patrycja</span>
+  </div>
+  <div class="steuerung">
+    <label class="steuer-label" for="languageSelect" data-i18n="languageLabel">Język</label>
+    <select id="languageSelect" aria-label="Wybierz język">
+      <option value="cs">🇨🇿 Čeština</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="et">🇪🇪 Eesti</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="el">🇬🇷 ελληνικά</option>
+      <option value="hr">🇭🇷 Hrvatski</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="lt">🇱🇹 Lietuvių</option>
+      <option value="lv">🇱🇻 Latviešu</option>
+      <option value="nl">🇳🇱 Nederlands</option>
+      <option value="pl" selected>🇵🇱 Polski</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="sq">🇦🇱 Shqip</option>
+      <option value="sl">🇸🇮 Slovenski</option>
+      <option value="sk">🇸🇰 Slovensky</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="ru">🇷🇺 русский</option>
+      <option value="sr">🇷🇸 српски</option>
+      <option value="hi">🇮🇳 हिंदी</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="ja">🇯🇵 日本語</option>
+    </select>
+    <label class="steuer-label zoom-label" for="zoomRange">Zoom <output id="zoomValue" for="zoomRange">70%</output></label>
+    <input id="zoomRange" type="range" min="1" max="100" value="70" step="1">
+  </div>
+</header>
+
+<main>
+  <h1 id="greetingTitle" data-i18n="pageHeading">Wesołych Świąt</h1>
+
+  <!-- Rahmen 1: festes Bild für alle Besucher -> data-bild="bild1.jpg" -->
+  <div class="rahmen" data-bild="" data-id="bild1">
+    <label class="flaeche" tabindex="0">
+      <input type="file" accept=".png,.gif,.bmp,.jpg,.jpeg,image/png,image/gif,image/bmp,image/jpeg">
+      <span class="hinweis"><b data-i18n="upload1">Prześlij zdjęcie 1</b><span data-i18n="dropHint">Kliknij lub przeciągnij tutaj obraz</span><br>PNG · GIF · BMP · JPG</span>
+      <img alt="Weihnachtsbild 1">
+    </label>
+    <button class="weg" type="button" aria-label="Usuń obraz 1" data-i18n-aria="remove1">×</button>
+  </div>
+
+  <!-- Rahmen 2: festes Bild für alle Besucher -> data-bild="bild2.gif" -->
+  <div class="rahmen" data-bild="" data-id="bild2">
+    <label class="flaeche" tabindex="0">
+      <input type="file" accept=".png,.gif,.bmp,.jpg,.jpeg,image/png,image/gif,image/bmp,image/jpeg">
+      <span class="hinweis"><b data-i18n="upload2">Prześlij zdjęcie 2</b><span data-i18n="dropHint">Kliknij lub przeciągnij tutaj obraz</span><br>PNG · GIF · BMP · JPG</span>
+      <img alt="Weihnachtsbild 2">
+    </label>
+    <button class="weg" type="button" aria-label="Usuń obraz 2" data-i18n-aria="remove2">×</button>
+  </div>
+</main>
+
+<svg id="szene" viewBox="0 0 1900 900" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Nordpol mit dem Haus von Santa Claus, Schlitten und zwölf Rentieren">
+<defs>
+  <linearGradient id="berg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27506a"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+  <linearGradient id="schneefern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3d6"/><stop offset="1" stop-color="#24405f"/></linearGradient>
+  <linearGradient id="schneenah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f6ff"/><stop offset=".45" stop-color="#9dbbe0"/><stop offset="1" stop-color="#394a78"/></linearGradient>
+  <linearGradient id="holz" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#7a4222"/><stop offset=".75" stop-color="#4d2614"/><stop offset="1" stop-color="#241008"/></linearGradient>
+  <radialGradient id="stube" cx=".25" cy=".75" r=".95"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#c4672c"/><stop offset="1" stop-color="#57220f"/></radialGradient>
+  <radialGradient id="schein"><stop offset="0" stop-color="#ffb347" stop-opacity=".65"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <filter id="glimm" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="weich" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  <clipPath id="glas"><rect x="1012" y="608" width="416" height="190" rx="6"/></clipPath>
+
+  <g id="tanne">
+    <rect x="-7" y="-20" width="14" height="24" fill="#2b1a10"/>
+    <path d="M0-170L32-118H18L48-72H30L62-18H-62L-30-72H-48L-18-118H-32Z" fill="#0c3a34"/>
+    <path d="M0-170L32-118Q10-128 0-120Q-12-130-32-118ZM-18-118Q4-92 22-100L48-72Q10-84-4-72Q-22-86-48-72ZM-30-72Q0-40 34-54L62-18Q20-36 0-22Q-30-40-62-18Z" fill="#cfeafa" opacity=".85"/>
+  </g>
+
+  <!-- Rentier, schaut nach links, Hufe bei y=0 -->
+  <g id="ren">
+    <path d="M-14-24L-19 0M-5-22L-4 0M14-22L11 0M21-25L26 0" stroke="#4a2a16" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <ellipse cx="4" cy="-30" rx="24" ry="13" fill="#96592f"/>
+    <path d="M-20-31l-6-22 11-3 9 23z" fill="#96592f"/>
+    <ellipse cx="-27" cy="-56" rx="12" ry="8" transform="rotate(-20 -27 -56)" fill="#a86a3a"/>
+    <circle cx="-38" cy="-52" r="3.4" fill="#2a1509"/><circle cx="-28" cy="-59" r="1.8" fill="#111"/>
+    <path d="M-19-62l10-5-5 9z" fill="#7a4522"/>
+    <path d="M-24-62q-8-14-4-24m1 10l-11-6m12-3l8-7M-18-62q8-12 18-16m-10 5l1-12m7 8l10-1" stroke="#e9d3a4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M28-34q9-6 5 7z" fill="#f3e6d2"/>
+    <path d="M-22-44q9 12 20 12" stroke="#c81e2c" stroke-width="4" fill="none"/><circle cx="-12" cy="-33" r="3.2" fill="#ffd23f"/>
+  </g>
+</defs>
+
+<!-- Berge und Schnee -->
+<path d="M-1200 760L-800 640L-520 720L-200 600L0 700L150 590L290 690L420 625L600 735L800 650L980 720L1130 600L1290 690L1450 570L1640 700L1900 610L2200 720L2800 640V900H-1200Z" fill="url(#berg)"/>
+<path d="M115 617L150 590L188 617L165 612L150 627L137 611ZM1092 626L1130 600L1172 625L1146 621L1130 636L1115 620ZM1408 601L1450 570L1494 601L1468 596L1452 613L1434 595ZM-238 624L-200 600L-160 621L-200 615Z" fill="#bfe4f2" opacity=".8"/>
+<path d="M-1200 740Q-600 690-100 735T500 725T1100 745T1700 722T2800 740V1400H-1200Z" fill="url(#schneefern)"/>
+<use href="#tanne" transform="translate(60 790) scale(1.35)"/><use href="#tanne" transform="translate(150 775) scale(0.95)"/><use href="#tanne" transform="translate(235 800) scale(1.1)"/><use href="#tanne" transform="translate(560 735) scale(0.55)"/><use href="#tanne" transform="translate(610 742) scale(0.75)"/><use href="#tanne" transform="translate(930 745) scale(0.6)"/><use href="#tanne" transform="translate(1575 800) scale(1.2)"/><use href="#tanne" transform="translate(300 745) scale(0.6)"/><use href="#tanne" transform="translate(-90 800) scale(1.5)"/><use href="#tanne" transform="translate(1700 790) scale(1.4)"/><use href="#tanne" transform="translate(-260 785) scale(1.1)"/><use href="#tanne" transform="translate(1860 810) scale(1.6)"/>
+<path d="M-1200 810Q-500 770 100 802T800 815Q1000 790 1270 808T2000 800T2800 815V1400H-1200Z" fill="url(#schneenah)"/>
+<ellipse cx="1220" cy="822" rx="330" ry="42" fill="url(#schein)"/>
+<path d="M590 876Q820 900 1050 855T1485 816" stroke="#5874a8" stroke-width="13" stroke-dasharray="3 30" stroke-linecap="round" fill="none" opacity=".75"/>
+
+<!-- Haus von Santa Claus -->
+<g id="haus" transform="translate(300 0)">
+  <!-- Rauch -->
+  <g class="rauch" filter="url(#weich)">
+    <circle cx="1548" cy="420" r="13"/><circle cx="1546" cy="420" r="11"/><circle cx="1550" cy="420" r="14"/>
+    <circle cx="1545" cy="420" r="12"/><circle cx="1549" cy="420" r="10"/><circle cx="1547" cy="420" r="13"/>
+  </g>
+  <!-- Kamin -->
+  <rect x="1528" y="436" width="40" height="140" fill="#8c3b2c"/>
+  <path d="M1528 460h40M1528 482h40M1528 504h40M1528 526h40M1542 436v24M1554 460v22M1540 482v22M1556 504v22" stroke="#4f1c15" stroke-width="2"/>
+  <rect x="1521" y="426" width="54" height="14" rx="6" fill="#f2faff"/>
+
+  <rect x="985" y="588" width="560" height="227" fill="url(#holz)"/>
+  <!-- Dach -->
+  <path d="M945 602L1008 504H1522L1586 602Z" fill="#6d1620"/>
+  <path d="M965 580H1565M984 550H1545M1002 524H1528" stroke="#43090f" stroke-width="3"/>
+  <path d="M1010 506L1028 468H1504L1522 506Q1400 520 1266 508T1010 506Z" fill="#eaf7ff"/>
+  <path d="M945 602q22-18 44 0q20 16 46-1q30-16 56 2q30 14 62-2q34-14 66 2q30 14 64-1q36-15 68 1q32 15 66-1q30-14 60 2q32 12 62-3q26-10 47 3v-14H945Z" fill="#f4fbff"/>
+  <circle class="licht" cx="960" cy="607" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="980" cy="612" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1001" cy="607" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1021" cy="612" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1041" cy="607" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1062" cy="612" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="1082" cy="607" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1102" cy="612" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1123" cy="607" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1143" cy="612" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1163" cy="607" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="1184" cy="612" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1204" cy="607" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1224" cy="612" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1245" cy="607" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1265" cy="612" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="1285" cy="607" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1306" cy="612" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1326" cy="607" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1346" cy="612" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1367" cy="607" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="1387" cy="612" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1407" cy="607" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1428" cy="612" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1448" cy="607" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1468" cy="612" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/><circle class="licht" cx="1489" cy="607" r="4.5" fill="#ffd23f" filter="url(#glimm)"/><circle class="licht" cx="1509" cy="612" r="4.5" fill="#4bd1ff" filter="url(#glimm)"/><circle class="licht" cx="1529" cy="607" r="4.5" fill="#7dff6a" filter="url(#glimm)"/><circle class="licht" cx="1550" cy="612" r="4.5" fill="#ff7ad9" filter="url(#glimm)"/><circle class="licht" cx="1570" cy="607" r="4.5" fill="#ff4b4b" filter="url(#glimm)"/>
+
+  <!-- Rentiere (12) und Schlitten -->
+  <use href="#ren" transform="translate(1050 480) scale(0.88)"/><use href="#ren" transform="translate(1110 480) scale(0.88)"/><use href="#ren" transform="translate(1170 480) scale(0.88)"/><use href="#ren" transform="translate(1230 480) scale(0.88)"/><use href="#ren" transform="translate(1290 480) scale(0.88)"/><use href="#ren" transform="translate(1350 480) scale(0.88)"/>
+  <path d="M1012 450Q1200 478 1430 468" stroke="#d9a62e" stroke-width="2.5" fill="none"/>
+  <g>
+    <path d="M1400 500H1490Q1512 500 1510 484" stroke="#ffd76a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M1418 500v-14M1478 500v-14" stroke="#ffd76a" stroke-width="5"/>
+    <path d="M1396 448q14 30 46 24q22-4 30-30q20-4 30 6l-8 30q-6 12-22 12h-58q-22-6-18-42Z" fill="#c4162a" stroke="#ffd76a" stroke-width="3"/>
+    <path d="M1444 456q-4-34 22-34q28 4 20 36z" fill="#7b4a26"/><path d="M1454 424l12-10 10 11" stroke="#ffd76a" stroke-width="4" fill="none"/>
+    <g><rect x="1420" y="444" width="24" height="26" rx="2" fill="#2fa84f"/><rect x="1429.0" y="444" width="6" height="26" fill="#fff"/><rect x="1420" y="454" width="24" height="5" fill="#fff"/><path d="M1432.0 444c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#fff"/></g>
+  </g>
+  <use href="#ren" transform="translate(1024 504) scale(1.0)"/><use href="#ren" transform="translate(1084 504) scale(1.0)"/><use href="#ren" transform="translate(1144 504) scale(1.0)"/><use href="#ren" transform="translate(1204 504) scale(1.0)"/><use href="#ren" transform="translate(1264 504) scale(1.0)"/><use href="#ren" transform="translate(1324 504) scale(1.0)"/>
+
+  <!-- riesiges Glasfenster mit Wohnstube -->
+  <g clip-path="url(#glas)">
+    <rect x="1012" y="608" width="416" height="190" fill="url(#stube)"/>
+    <rect x="1012" y="766" width="416" height="34" fill="#4a2312"/>
+    <ellipse cx="1180" cy="790" rx="110" ry="13" fill="#8d1d2b"/>
+    <!-- Kamin in der Stube -->
+    <rect x="1018" y="668" width="92" height="112" fill="#8b4a3a"/><rect x="1012" y="658" width="106" height="14" fill="#3b1c10"/>
+    <path d="M1032 780v-52q32-34 64 0v52z" fill="#180805"/>
+    <ellipse cx="1064" cy="748" rx="95" ry="75" fill="url(#schein)"/>
+    <path class="flamme" d="M1040 776q-6-24 12-42q0 16 10 18q-4-24 12-40q0 22 14 34q10 16 0 30z" fill="#ff6a13"/>
+    <path class="flamme zwei" d="M1050 776q-4-18 12-30q0 12 8 14q2-10 8-14q10 20 0 30z" fill="#ffd93d"/>
+    <path d="M1036 778l56-6M1036 772l56 6" stroke="#4a2410" stroke-width="7" stroke-linecap="round"/>
+    <!-- Strümpfe -->
+    <path d="M1030 672h13v22q0 9-12 9h-8q-5-8 6-10h1z" fill="#d62a3a"/><path d="M1082 672h13v22q0 9-12 9h-8q-5-8 6-10h1z" fill="#1f8a4c"/>
+    <!-- Sessel -->
+    <path d="M1196 676q42-14 46 26l-4 82h-30z" fill="#1d5a3c"/>
+    <rect x="1152" y="744" width="84" height="32" rx="12" fill="#247049"/>
+    <path d="M1160 776v14M1226 776v14" stroke="#3a1d0e" stroke-width="7"/>
+    <!-- Santa Claus, blickt zum Kamin -->
+    <path d="M1204 750q10-60-20-60q-28 4-26 56z" fill="#cf1f2e"/>
+    <path d="M1192 738h-46q-10 2-10 14v26h17v-22h38z" fill="#b3161f"/>
+    <path d="M1156 780v12h-30q0-13 19-12z" fill="#151515"/>
+    <rect x="1160" y="728" width="44" height="9" fill="#151515"/><rect x="1166" y="727" width="11" height="11" fill="none" stroke="#ffd23f" stroke-width="3"/>
+    <path d="M1188 706q-12 24-40 26" stroke="#cf1f2e" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="1146" cy="733" r="7" fill="#151515"/>
+    <circle cx="1176" cy="672" r="17" fill="#f3c19b"/>
+    <path d="M1162 674q-14 8-6 26q4 22 22 18q22-4 16-44q-10 14-32 0z" fill="#fdfdfd"/>
+    <circle cx="1159" cy="672" r="4.5" fill="#e9a184"/><circle cx="1167" cy="667" r="2" fill="#222"/>
+    <path d="M1158 665h15" stroke="#fff" stroke-width="3"/>
+    <path d="M1158 660q10-32 36-20q18 10 16 40q-12-18-18-20z" fill="#cf1f2e"/>
+    <rect x="1157" y="654" width="38" height="9" rx="4.5" fill="#fff" transform="rotate(6 1176 658)"/><circle cx="1210" cy="681" r="7" fill="#fff"/>
+    <!-- Weihnachtsbaum, Elfen, Geschenke -->
+    <path d="M1232 766l22-44h-10l20-38h-8l18-38l18 38h-8l20 38h-10l22 44z" fill="#14603a"/>
+    <path d="M1274 636l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#ffe45c" filter="url(#glimm)"/>
+    <circle class="licht" cx="1266" cy="678" r="4" fill="#ff4b4b"/><circle class="licht" cx="1288" cy="694" r="4" fill="#ffd23f"/><circle class="licht" cx="1258" cy="712" r="4" fill="#4bd1ff"/><circle class="licht" cx="1280" cy="724" r="4" fill="#7dff6a"/><circle class="licht" cx="1300" cy="742" r="4" fill="#ff7ad9"/><circle class="licht" cx="1248" cy="748" r="4" fill="#ff4b4b"/><circle class="licht" cx="1274" cy="756" r="4" fill="#ffd23f"/><circle class="licht" cx="1274" cy="660" r="4" fill="#4bd1ff"/>
+    <g transform="translate(1286 768)"><g class="elf a"><path d="M-9 0h7v-16h-7zM3 0h7v-16h-7z" fill="#8b1420"/><path d="M-14 1h12v-5h-7zM2 1h13l-6-5h-7z" fill="#3a2410"/><path d="M-13-14L-8-44H9L14-14z" fill="#1f9e55"/><rect x="-11" y="-28" width="23" height="4" fill="#3a2410"/><circle cx="0" cy="-54" r="11" fill="#f6c9a0"/><path d="M-10-54l-9-7 10 0zM10-54l9-7-10 0z" fill="#f6c9a0"/><path d="M-12-60Q0-92 22-72Q10-70 12-60z" fill="#1f9e55"/><rect x="-12" y="-64" width="24" height="5" rx="2" fill="#e8313f"/><circle cx="22" cy="-72" r="3.5" fill="#ffd23f"/><circle cx="-4" cy="-55" r="1.6" fill="#222"/><circle cx="4" cy="-55" r="1.6" fill="#222"/><path d="M-4-49q4 4 8 0" stroke="#8b2a20" stroke-width="1.5" fill="none"/><rect x="-13" y="-40" width="26" height="20" rx="2" fill="#d62a4a"/><rect x="-2.5" y="-40" width="5" height="20" fill="#ffe066"/><path d="M0-40c-12-12-14 2 0 0c14 2 12-12 0 0" fill="#ffe066"/><circle cx="-13" cy="-29" r="4" fill="#f6c9a0"/><circle cx="13" cy="-29" r="4" fill="#f6c9a0"/></g></g><g transform="translate(1342 792)"><g class="elf b"><path d="M-9 0h7v-16h-7zM3 0h7v-16h-7z" fill="#8b1420"/><path d="M-14 1h12v-5h-7zM2 1h13l-6-5h-7z" fill="#3a2410"/><path d="M-13-14L-8-44H9L14-14z" fill="#c2203a"/><rect x="-11" y="-28" width="23" height="4" fill="#3a2410"/><circle cx="0" cy="-54" r="11" fill="#f6c9a0"/><path d="M-10-54l-9-7 10 0zM10-54l9-7-10 0z" fill="#f6c9a0"/><path d="M-12-60Q0-92 22-72Q10-70 12-60z" fill="#c2203a"/><rect x="-12" y="-64" width="24" height="5" rx="2" fill="#e8313f"/><circle cx="22" cy="-72" r="3.5" fill="#ffd23f"/><circle cx="-4" cy="-55" r="1.6" fill="#222"/><circle cx="4" cy="-55" r="1.6" fill="#222"/><path d="M-4-49q4 4 8 0" stroke="#8b2a20" stroke-width="1.5" fill="none"/><rect x="-13" y="-40" width="26" height="20" rx="2" fill="#2a7bd6"/><rect x="-2.5" y="-40" width="5" height="20" fill="#fff"/><path d="M0-40c-12-12-14 2 0 0c14 2 12-12 0 0" fill="#fff"/><circle cx="-13" cy="-29" r="4" fill="#f6c9a0"/><circle cx="13" cy="-29" r="4" fill="#f6c9a0"/></g></g><g transform="translate(1400 734)"><g class="elf c"><path d="M-9 0h7v-16h-7zM3 0h7v-16h-7z" fill="#8b1420"/><path d="M-14 1h12v-5h-7zM2 1h13l-6-5h-7z" fill="#3a2410"/><path d="M-13-14L-8-44H9L14-14z" fill="#238b6b"/><rect x="-11" y="-28" width="23" height="4" fill="#3a2410"/><circle cx="0" cy="-54" r="11" fill="#f6c9a0"/><path d="M-10-54l-9-7 10 0zM10-54l9-7-10 0z" fill="#f6c9a0"/><path d="M-12-60Q0-92 22-72Q10-70 12-60z" fill="#238b6b"/><rect x="-12" y="-64" width="24" height="5" rx="2" fill="#e8313f"/><circle cx="22" cy="-72" r="3.5" fill="#ffd23f"/><circle cx="-4" cy="-55" r="1.6" fill="#222"/><circle cx="4" cy="-55" r="1.6" fill="#222"/><path d="M-4-49q4 4 8 0" stroke="#8b2a20" stroke-width="1.5" fill="none"/><rect x="-13" y="-40" width="26" height="20" rx="2" fill="#f0b323"/><rect x="-2.5" y="-40" width="5" height="20" fill="#9b1c2e"/><path d="M0-40c-12-12-14 2 0 0c14 2 12-12 0 0" fill="#9b1c2e"/><circle cx="-13" cy="-29" r="4" fill="#f6c9a0"/><circle cx="13" cy="-29" r="4" fill="#f6c9a0"/></g></g>
+    <g><rect x="1262" y="766" width="34" height="28" rx="2" fill="#2a7bd6"/><rect x="1276.0" y="766" width="6" height="28" fill="#ffe066"/><rect x="1262" y="777" width="34" height="5" fill="#ffe066"/><path d="M1279.0 766c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#ffe066"/></g><g><rect x="1300" y="772" width="26" height="22" rx="2" fill="#d62a4a"/><rect x="1310.0" y="772" width="6" height="22" fill="#fff"/><rect x="1300" y="781" width="26" height="5" fill="#fff"/><path d="M1313.0 772c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#fff"/></g><g><rect x="1372" y="760" width="40" height="34" rx="2" fill="#2fa84f"/><rect x="1389.0" y="760" width="6" height="34" fill="#ff5a5a"/><rect x="1372" y="774" width="40" height="5" fill="#ff5a5a"/><path d="M1392.0 760c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#ff5a5a"/></g><g><rect x="1380" y="736" width="26" height="24" rx="2" fill="#9b4fe0"/><rect x="1390.0" y="736" width="6" height="24" fill="#ffe066"/><rect x="1380" y="746" width="26" height="5" fill="#ffe066"/><path d="M1393.0 736c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#ffe066"/></g><g><rect x="1140" y="776" width="24" height="18" rx="2" fill="#e0772a"/><rect x="1149.0" y="776" width="6" height="18" fill="#7ff"/><rect x="1140" y="783" width="24" height="5" fill="#7ff"/><path d="M1152.0 776c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#7ff"/></g><g><rect x="1402" y="776" width="20" height="18" rx="2" fill="#e43a8f"/><rect x="1409.0" y="776" width="6" height="18" fill="#fff"/><rect x="1402" y="783" width="20" height="5" fill="#fff"/><path d="M1412.0 776c-16-16-19 3 0 0c19 3 16-16 0 0" fill="#fff"/></g>
+    <path d="M1030 608L1110 608L1020 760ZM1300 608h30L1220 798h-30Z" fill="#fff" opacity=".07"/>
+  </g>
+  <rect x="1012" y="608" width="416" height="190" rx="6" fill="none" stroke="#2b1208" stroke-width="10"/>
+  <rect x="1012" y="608" width="416" height="190" rx="6" fill="none" stroke="#e0b25a" stroke-width="3"/>
+  <path d="M1128 608v190M1312 608v24" stroke="#2b1208" stroke-width="4" opacity=".7"/>
+  <rect x="1000" y="798" width="440" height="11" rx="5" fill="#f2faff"/>
+
+  <!-- Tür mit Kranz -->
+  <path d="M1452 815V690q34-32 68 0v125z" fill="#14503a" stroke="#e0b25a" stroke-width="4"/>
+  <circle cx="1486" cy="722" r="19" fill="none" stroke="#1f9e55" stroke-width="10"/><path d="M1486 740l-14 14 14-5 14 5z" fill="#d62a3a"/>
+  <circle cx="1506" cy="758" r="5" fill="#ffd76a"/>
+  <path d="M968 816q60-20 120-3q90-12 180 0q100-10 180 2q70-14 130 4v10H968Z" fill="#eef8ff"/>
+</g>
+
+<!-- Wegweiser -->
+<g id="schild" transform="translate(125 866)">
+  <rect x="-9" y="-118" width="18" height="122" fill="#4d2b14"/>
+  <path d="M-108-128H88L124-98L88-68H-108Z" fill="#8a5428" stroke="#f0d08a" stroke-width="4"/>
+  <path d="M-108-128q50-18 98-6t98 6q-40 12-92 4t-104-4Z" fill="#f4fbff"/>
+  <text id="signText" x="0" y="-88" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="28" fill="#fff6d8">Mikołaj 1 km</text>
+  <ellipse cx="0" cy="5" rx="50" ry="9" fill="#f4fbff"/>
+</g>
+</svg>
+
+<section id="family-locations" aria-labelledby="familyLocationsTitle">
+  <h2 id="familyLocationsTitle">Gdzie kto jest?</h2>
+  <div class="location-grid">
+    <article class="location-card"><h3>Rodzice seniorzy (babcia i dziadek)</h3><p class="location-description" data-location-kind="grandparents">Babcia i dziadek siedzą na ławce przed domem.</p></article>
+    <article class="location-card"><h3>Robert Kroll</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Patrycja Kroll</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Kasia Litwin</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Ireneusz Litwin</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Zosia Litwin</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Karol Litwin</h3><p class="location-description" data-location-kind="skating">Jeździ na łyżwach przed domem Roberta i Patrycji.</p></article>
+    <article class="location-card"><h3>Piotrek Marciniak</h3><p class="location-description" data-location-kind="watching">Obserwuje przed jeziorem.</p></article>
+    <article class="location-card"><h3>Kasia Marciniak</h3><p class="location-description" data-location-kind="watching">Obserwuje przed jeziorem.</p></article>
+    <article class="location-card"><h3>Sandra Lipa</h3><p class="location-description" data-location-kind="snowball">Na łyżwach – bitwa na śnieżki (Snowball).</p></article>
+    <article class="location-card"><h3>Marcin Lipa</h3><p class="location-description" data-location-kind="snowball">Na łyżwach – bitwa na śnieżki (Snowball).</p></article>
+    <article class="location-card"><h3>Darian</h3><p class="location-description" data-location-kind="snowball">Na łyżwach – bitwa na śnieżki (Snowball).</p></article>
+    <article class="location-card"><h3>Danillo</h3><p class="location-description" data-location-kind="snowball">Na łyżwach – bitwa na śnieżki (Snowball).</p></article>
+    <article class="location-card"><h3>Dawid (David)</h3><p class="location-description" data-location-kind="snowball">Na łyżwach – bitwa na śnieżki (Snowball).</p></article>
+  </div>
+</section>
+
+<footer id="seitenfuss">
+  <div>© 2026 Robert Kroll</div>
+  <div>version: 0.1</div>
+  <a href="https://www.linkedin.com/in/robert-kroll-41583727b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href="#seitenkopf" id="topLink" aria-label="Zurück nach oben">↑ TOP ↑</a>
+</footer>
+
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<script>
+/* ---------- Himmel: Sterne, Polarlichter, Kometen ---------- */
+const himmel = document.getElementById('himmel'), h = himmel.getContext('2d');
+const schnee = document.getElementById('schnee'), s = schnee.getContext('2d');
+const nordlicht = document.createElement('canvas'), n = nordlicht.getContext('2d');
+let B, H, sterne = [], flocken = [], kometen = [], naechste = 0, vorher = 0;
+const zufall = (a, b) => a + Math.random() * (b - a);
+
+function groesse() {
+  const d = Math.min(window.devicePixelRatio || 1, 2);   // scharf auf 4K / Retina
+  B = window.innerWidth; H = window.innerHeight;
+  for (const c of [himmel, schnee]) {
+    c.width = B * d; c.height = H * d;
+    c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+  }
+  nordlicht.width = Math.ceil(B / 4); nordlicht.height = Math.ceil(H / 4);
+  sterne = Array.from({length: Math.round(B * H / 5000)}, () =>
+    ({x: zufall(0, B), y: zufall(0, H * .8), r: zufall(.3, 1.4), p: zufall(0, 7)}));
+  flocken = Array.from({length: Math.round(B / 9)}, () =>
+    ({x: zufall(0, B), y: zufall(0, H), r: zufall(.7, 2.8), p: zufall(0, 7)}));
+
+  // Handy: Ausschnitt auf das Haus legen, Schild davor stellen
+  const szene = document.getElementById('szene'), schild = document.getElementById('schild');
+  const handy = B < 700 && H > B;
+  szene.setAttribute('viewBox', '0 0 1900 900');
+  schild.setAttribute('transform', handy ? 'translate(125 866) scale(.75)' : 'translate(125 866)');
+}
+
+function polarlicht(t) {
+  const w = nordlicht.width, hoehe = nordlicht.height;
+  n.clearRect(0, 0, w, hoehe);
+  n.globalCompositeOperation = 'lighter';
+  const baender = [
+    {farbe: '40,255,140',  y: .50, l: .34, f: 1.0, v: .00018, a: .30},   // Grün
+    {farbe: '30,220,230',  y: .42, l: .30, f: 1.6, v: -.00013, a: .22},  // Türkis
+    {farbe: '165,70,255',  y: .34, l: .28, f: 1.3, v: .00010, a: .25}    // Violett
+  ];
+  for (const b of baender) {
+    for (let x = 0; x < w; x += 2) {
+      const u = x / w * 6.28 * b.f;
+      const unten = hoehe * (b.y + .09 * Math.sin(u + t * b.v) + .05 * Math.sin(u * 2.3 - t * b.v * 1.7));
+      const lang = hoehe * b.l * (.7 + .3 * Math.sin(u * 4 + t * b.v * 3));
+      const staerke = b.a * (.55 + .45 * Math.sin(u * 9 + Math.sin(u * 3 + t * b.v * 4) * 3));
+      const g = n.createLinearGradient(0, unten - lang, 0, unten + 6);
+      g.addColorStop(0, `rgba(${b.farbe},0)`);
+      g.addColorStop(.85, `rgba(${b.farbe},${Math.max(staerke, .03)})`);
+      g.addColorStop(1, `rgba(${b.farbe},0)`);
+      n.fillStyle = g;
+      n.fillRect(x, unten - lang, 2, lang + 6);
+    }
+  }
+}
+
+/* 2–3 Kometen alle 1–2 Sekunden, verschiedene Größen, Endlosschleife */
+function neueKometen() {
+  const anzahl = Math.random() < .5 ? 2 : 3;
+  for (let i = 0; i < anzahl; i++) {
+    const richtung = Math.random() < .5 ? -1 : 1;
+    kometen.push({
+      x: zufall(B * .05, B * .95), y: zufall(H * .02, H * .24),
+      vx: richtung * zufall(90, 230), vy: zufall(30, 85),
+      r: zufall(1.2, 4.2), alter: -i * .2, dauer: zufall(1.4, 2.4)
+    });
+  }
+}
+
+function zeichneKomet(k) {
+  if (k.alter < 0) return;
+  const hell = Math.sin(Math.PI * Math.min(k.alter / k.dauer, 1));  // aufleuchten und erlöschen
+  const tempo = Math.hypot(k.vx, k.vy), lang = 35 + k.r * 38;
+  const ex = k.x - k.vx / tempo * lang, ey = k.y - k.vy / tempo * lang;
+  const g = h.createLinearGradient(k.x, k.y, ex, ey);
+  g.addColorStop(0, `rgba(255,255,255,${hell})`);
+  g.addColorStop(.35, `rgba(150,230,255,${hell * .6})`);
+  g.addColorStop(1, 'rgba(150,120,255,0)');
+  h.strokeStyle = g; h.lineWidth = k.r * 1.3; h.lineCap = 'round';
+  h.beginPath(); h.moveTo(k.x, k.y); h.lineTo(ex, ey); h.stroke();
+  const rg = h.createRadialGradient(k.x, k.y, 0, k.x, k.y, k.r * 6);
+  rg.addColorStop(0, `rgba(255,255,255,${hell})`);
+  rg.addColorStop(.25, `rgba(255,240,190,${hell * .7})`);
+  rg.addColorStop(1, 'rgba(255,240,190,0)');
+  h.fillStyle = rg; h.beginPath(); h.arc(k.x, k.y, k.r * 6, 0, 7); h.fill();
+}
+
+function bild(t) {
+  const dt = Math.min((t - vorher) / 1000, .05); vorher = t;
+  h.fillStyle = '#000'; h.fillRect(0, 0, B, H);
+  for (const st of sterne) {
+    h.fillStyle = `rgba(230,240,255,${.45 + .4 * Math.sin(t * .0015 + st.p)})`;
+    h.fillRect(st.x, st.y, st.r, st.r);
+  }
+  polarlicht(t);
+  h.globalCompositeOperation = 'lighter';
+  h.drawImage(nordlicht, 0, 0, B, H);
+  if (t >= naechste) { neueKometen(); naechste = t + zufall(1000, 2000); }
+  for (const k of kometen) {
+    k.alter += dt;
+    if (k.alter > 0) { k.x += k.vx * dt; k.y += k.vy * dt; }
+    zeichneKomet(k);
+  }
+  kometen = kometen.filter(k => k.alter < k.dauer);
+  h.globalCompositeOperation = 'source-over';
+
+  s.clearRect(0, 0, B, H);
+  s.fillStyle = 'rgba(255,255,255,.75)';
+  for (const f of flocken) {
+    f.y += (12 + f.r * 14) * dt;
+    f.x += Math.sin(t * .001 + f.p) * 12 * dt;
+    if (f.y > H) { f.y = -5; f.x = zufall(0, B); }
+    s.beginPath(); s.arc(f.x, f.y, f.r, 0, 7); s.fill();
+  }
+  requestAnimationFrame(bild);
+}
+addEventListener('resize', groesse);
+groesse();
+requestAnimationFrame(bild);
+
+/* ---------- Bilder hochladen ---------- */
+// Das gewählte Bild wird nur im eigenen Browser gespeichert.
+function speicher(modus, aktion) {
+  return new Promise(fertig => {
+    try {
+      const auf = indexedDB.open('weihnachtsseite', 1);
+      auf.onupgradeneeded = () => auf.result.createObjectStore('bilder');
+      auf.onerror = () => fertig();
+      auf.onsuccess = () => {
+        const tr = auf.result.transaction('bilder', modus);
+        const anfrage = aktion(tr.objectStore('bilder'));
+        tr.oncomplete = () => { auf.result.close(); fertig(anfrage.result); };
+        tr.onerror = () => fertig();
+      };
+    } catch (e) { fertig(); }
+  });
+}
+
+document.querySelectorAll('.rahmen').forEach(rahmen => {
+  const flaeche = rahmen.querySelector('.flaeche'), eingabe = rahmen.querySelector('input');
+  const img = rahmen.querySelector('img'), id = rahmen.dataset.id;
+  let adresse = null;
+
+  function zeige(quelle) {
+    if (adresse) URL.revokeObjectURL(adresse);
+    adresse = null;
+    if (quelle instanceof Blob) quelle = adresse = URL.createObjectURL(quelle);
+    if (quelle) { img.src = quelle; rahmen.classList.add('voll'); }
+    else { img.removeAttribute('src'); rahmen.classList.remove('voll'); }
+  }
+  function lade(datei) {
+    if (!datei) return;
+    if (!/\.(png|gif|bmp|jpe?g)$/i.test(datei.name)) {
+      alert((window.christmasInvalidMessage || 'Prześlij plik w formacie PNG, GIF, BMP lub JPG.')); return;
+    }
+    zeige(datei);
+    speicher('readwrite', o => o.put(datei, id));
+  }
+  eingabe.addEventListener('change', () => { lade(eingabe.files[0]); eingabe.value = ''; });
+  flaeche.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); eingabe.click(); }
+  });
+  flaeche.addEventListener('dragover', e => { e.preventDefault(); flaeche.classList.add('ziehen'); });
+  flaeche.addEventListener('dragleave', () => flaeche.classList.remove('ziehen'));
+  flaeche.addEventListener('drop', e => {
+    e.preventDefault(); flaeche.classList.remove('ziehen'); lade(e.dataTransfer.files[0]);
+  });
+  rahmen.querySelector('.weg').addEventListener('click', () => {
+    zeige(rahmen.dataset.bild);
+    speicher('readwrite', o => o.delete(id));
+  });
+
+  zeige(rahmen.dataset.bild);
+  speicher('readonly', o => o.get(id)).then(b => { if (b) zeige(b); });
+});
+</script>
+
+<script>
+(() => {
+  const translations = {
+    cs: {languageLabel:"Jazyk",pageHeading:"Veselé Vánoce",flow:"Veselé Vánoce a šťastný nový rok – přejí Robert a Patrycja",upload1:"Nahrát obrázek 1",upload2:"Nahrát obrázek 2",dropHint:"Klikněte nebo sem přetáhněte obrázek",remove1:"Odebrat obrázek 1",remove2:"Odebrat obrázek 2",invalid:"Nahrajte pouze PNG, GIF, BMP nebo JPG.",sign:"Santa Claus 1 km",scene:"Severní pól s domem Santa Clause, saněmi a dvanácti soby"},
+    de: {languageLabel:"Sprache",pageHeading:"Frohe Weihnachten",flow:"Frohe Weihnachten und ein glückliches neues Jahr – wünschen Robert und Patrycja",upload1:"Bild 1 hochladen",upload2:"Bild 2 hochladen",dropHint:"Klicken oder Bild hierher ziehen",remove1:"Bild 1 entfernen",remove2:"Bild 2 entfernen",invalid:"Bitte nur PNG, GIF, BMP oder JPG hochladen.",sign:"Santa Claus 1 km",scene:"Nordpol mit dem Haus von Santa Claus, Schlitten und zwölf Rentieren"},
+    et: {languageLabel:"Keel",pageHeading:"Häid jõule",flow:"Häid jõule ja head uut aastat – soovivad Robert ja Patrycja",upload1:"Laadi üles pilt 1",upload2:"Laadi üles pilt 2",dropHint:"Klõpsa või lohista pilt siia",remove1:"Eemalda pilt 1",remove2:"Eemalda pilt 2",invalid:"Palun laadige üles ainult PNG-, GIF-, BMP- või JPG-fail.",sign:"Jõuluvana 1 km",scene:"Põhjapoolus jõuluvana maja, saani ja kaheteistkümne põhjapõdraga"},
+    en: {languageLabel:"Language",pageHeading:"Merry Christmas",flow:"Merry Christmas and a Happy New Year – from Robert and Patrycja",upload1:"Upload image 1",upload2:"Upload image 2",dropHint:"Click or drag an image here",remove1:"Remove image 1",remove2:"Remove image 2",invalid:"Please upload PNG, GIF, BMP or JPG files only.",sign:"Santa Claus 1 km",scene:"The North Pole with Santa Claus's house, sleigh and twelve reindeer"},
+    es: {languageLabel:"Idioma",pageHeading:"Feliz Navidad",flow:"Feliz Navidad y próspero Año Nuevo – les desean Robert y Patrycja",upload1:"Subir imagen 1",upload2:"Subir imagen 2",dropHint:"Haz clic o arrastra una imagen aquí",remove1:"Eliminar imagen 1",remove2:"Eliminar imagen 2",invalid:"Sube únicamente archivos PNG, GIF, BMP o JPG.",sign:"Papá Noel 1 km",scene:"El Polo Norte con la casa de Papá Noel, el trineo y doce renos"},
+    fr: {languageLabel:"Langue",pageHeading:"Joyeux Noël",flow:"Joyeux Noël et bonne année – vous souhaitent Robert et Patrycja",upload1:"Téléverser l’image 1",upload2:"Téléverser l’image 2",dropHint:"Cliquez ou faites glisser une image ici",remove1:"Supprimer l’image 1",remove2:"Supprimer l’image 2",invalid:"Veuillez téléverser uniquement des fichiers PNG, GIF, BMP ou JPG.",sign:"Père Noël 1 km",scene:"Le pôle Nord avec la maison du Père Noël, le traîneau et douze rennes"},
+    el: {languageLabel:"Γλώσσα",pageHeading:"Καλά Χριστούγεννα",flow:"Καλά Χριστούγεννα και ευτυχισμένο το Νέο Έτος – εύχονται ο Robert και η Patrycja",upload1:"Μεταφόρτωση εικόνας 1",upload2:"Μεταφόρτωση εικόνας 2",dropHint:"Κάντε κλικ ή σύρετε μια εικόνα εδώ",remove1:"Αφαίρεση εικόνας 1",remove2:"Αφαίρεση εικόνας 2",invalid:"Μεταφορτώστε μόνο αρχεία PNG, GIF, BMP ή JPG.",sign:"Άγιος Βασίλης 1 km",scene:"Ο Βόρειος Πόλος με το σπίτι του Άγιου Βασίλη, το έλκηθρο και δώδεκα ταράνδους"},
+    hr: {languageLabel:"Jezik",pageHeading:"Sretan Božić",flow:"Sretan Božić i sretnu Novu godinu – žele Robert i Patrycja",upload1:"Prenesi sliku 1",upload2:"Prenesi sliku 2",dropHint:"Kliknite ili povucite sliku ovdje",remove1:"Ukloni sliku 1",remove2:"Ukloni sliku 2",invalid:"Prenesite samo PNG, GIF, BMP ili JPG datoteke.",sign:"Djed Božićnjak 1 km",scene:"Sjeverni pol s kućom Djeda Božićnjaka, saonicama i dvanaest sobova"},
+    it: {languageLabel:"Lingua",pageHeading:"Buon Natale",flow:"Buon Natale e felice anno nuovo – da Robert e Patrycja",upload1:"Carica immagine 1",upload2:"Carica immagine 2",dropHint:"Fai clic o trascina qui un'immagine",remove1:"Rimuovi immagine 1",remove2:"Rimuovi immagine 2",invalid:"Carica solo file PNG, GIF, BMP o JPG.",sign:"Babbo Natale 1 km",scene:"Il Polo Nord con la casa di Babbo Natale, la slitta e dodici renne"},
+    lt: {languageLabel:"Kalba",pageHeading:"Linksmų Kalėdų",flow:"Linksmų Kalėdų ir laimingų Naujųjų metų – linki Robertas ir Patrycja",upload1:"Įkelti 1 paveikslėlį",upload2:"Įkelti 2 paveikslėlį",dropHint:"Spustelėkite arba vilkite paveikslėlį čia",remove1:"Pašalinti 1 paveikslėlį",remove2:"Pašalinti 2 paveikslėlį",invalid:"Įkelkite tik PNG, GIF, BMP arba JPG failus.",sign:"Kalėdų Senelis 1 km",scene:"Šiaurės ašigalis su Kalėdų Senelio namu, rogėmis ir dvylika elnių"},
+    lv: {languageLabel:"Valoda",pageHeading:"Priecīgus Ziemassvētkus",flow:"Priecīgus Ziemassvētkus un laimīgu Jauno gadu – novēl Robert un Patrycja",upload1:"Augšupielādēt 1. attēlu",upload2:"Augšupielādēt 2. attēlu",dropHint:"Noklikšķiniet vai ievelciet attēlu šeit",remove1:"Noņemt 1. attēlu",remove2:"Noņemt 2. attēlu",invalid:"Augšupielādējiet tikai PNG, GIF, BMP vai JPG failus.",sign:"Ziemassvētku vecītis 1 km",scene:"Ziemeļpols ar Ziemassvētku vecīša māju, kamanām un divpadsmit ziemeļbriežiem"},
+    nl: {languageLabel:"Taal",pageHeading:"Vrolijk kerstfeest",flow:"Fijne kerstdagen en een gelukkig nieuwjaar – wensen Robert en Patrycja",upload1:"Afbeelding 1 uploaden",upload2:"Afbeelding 2 uploaden",dropHint:"Klik of sleep hier een afbeelding naartoe",remove1:"Afbeelding 1 verwijderen",remove2:"Afbeelding 2 verwijderen",invalid:"Upload alleen PNG-, GIF-, BMP- of JPG-bestanden.",sign:"Kerstman 1 km",scene:"De Noordpool met het huis van de Kerstman, de slee en twaalf rendieren"},
+    pl: {languageLabel:"Język",pageHeading:"Wesołych Świąt",flow:"Wesołych Świąt i szczęśliwego Nowego Roku – życzą Robert i Patrycja",upload1:"Prześlij zdjęcie 1",upload2:"Prześlij zdjęcie 2",dropHint:"Kliknij lub przeciągnij tutaj obraz",remove1:"Usuń zdjęcie 1",remove2:"Usuń zdjęcie 2",invalid:"Prześlij plik w formacie PNG, GIF, BMP lub JPG.",sign:"Mikołaj 1 km",scene:"Biegun Północny z domem Świętego Mikołaja, saniami i dwunastoma reniferami"},
+    pt: {languageLabel:"Idioma",pageHeading:"Feliz Natal",flow:"Feliz Natal e um próspero Ano Novo – desejam Robert e Patrycja",upload1:"Enviar imagem 1",upload2:"Enviar imagem 2",dropHint:"Clique ou arraste uma imagem para aqui",remove1:"Remover imagem 1",remove2:"Remover imagem 2",invalid:"Envie apenas ficheiros PNG, GIF, BMP ou JPG.",sign:"Pai Natal 1 km",scene:"O Polo Norte com a casa do Pai Natal, o trenó e doze renas"},
+    sq: {languageLabel:"Gjuha",pageHeading:"Gëzuar Krishtlindjet",flow:"Gëzuar Krishtlindjet dhe Vitin e Ri – ju urojnë Robert dhe Patrycja",upload1:"Ngarko figurën 1",upload2:"Ngarko figurën 2",dropHint:"Klikoni ose tërhiqni një figurë këtu",remove1:"Hiq figurën 1",remove2:"Hiq figurën 2",invalid:"Ngarkoni vetëm skedarë PNG, GIF, BMP ose JPG.",sign:"Babagjyshi 1 km",scene:"Poli i Veriut me shtëpinë e Babagjyshit, slitën dhe dymbëdhjetë drerë"},
+    sl: {languageLabel:"Jezik",pageHeading:"Vesel božič",flow:"Vesel božič in srečno novo leto – želita Robert in Patrycja",upload1:"Naloži sliko 1",upload2:"Naloži sliko 2",dropHint:"Kliknite ali povlecite sliko sem",remove1:"Odstrani sliko 1",remove2:"Odstrani sliko 2",invalid:"Naložite samo datoteke PNG, GIF, BMP ali JPG.",sign:"Božiček 1 km",scene:"Severni tečaj z Božičkovo hišo, sanmi in dvanajstimi severnimi jeleni"},
+    sk: {languageLabel:"Jazyk",pageHeading:"Veselé Vianoce",flow:"Veselé Vianoce a šťastný nový rok – prajú Robert a Patrycja",upload1:"Nahrať obrázok 1",upload2:"Nahrať obrázok 2",dropHint:"Kliknite alebo sem presuňte obrázok",remove1:"Odstrániť obrázok 1",remove2:"Odstrániť obrázok 2",invalid:"Nahrávajte iba súbory PNG, GIF, BMP alebo JPG.",sign:"Santa Claus 1 km",scene:"Severný pól s domom Santa Clausa, saňami a dvanástimi sobmi"},
+    tr: {languageLabel:"Dil",pageHeading:"Mutlu Noeller",flow:"Mutlu Noeller ve mutlu yıllar – Robert ve Patrycja'dan",upload1:"1. görseli yükle",upload2:"2. görseli yükle",dropHint:"Tıklayın veya bir görseli buraya sürükleyin",remove1:"1. görseli kaldır",remove2:"2. görseli kaldır",invalid:"Lütfen yalnızca PNG, GIF, BMP veya JPG dosyaları yükleyin.",sign:"Noel Baba 1 km",scene:"Noel Baba'nın evi, kızağı ve on iki ren geyiğiyle Kuzey Kutbu"},
+    ru: {languageLabel:"Язык",pageHeading:"С Рождеством",flow:"С Рождеством и счастливым Новым годом – желают Роберт и Патриция",upload1:"Загрузить изображение 1",upload2:"Загрузить изображение 2",dropHint:"Нажмите или перетащите изображение сюда",remove1:"Удалить изображение 1",remove2:"Удалить изображение 2",invalid:"Загружайте только файлы PNG, GIF, BMP или JPG.",sign:"Санта-Клаус 1 км",scene:"Северный полюс с домом Санта-Клауса, санями и двенадцатью оленями"},
+    sr: {languageLabel:"Језик",pageHeading:"Срећан Божић",flow:"Срећан Божић и срећна Нова година – желе Роберт и Патриција",upload1:"Отпреми слику 1",upload2:"Отпреми слику 2",dropHint:"Кликните или превуците слику овде",remove1:"Уклони слику 1",remove2:"Уклони слику 2",invalid:"Отпремајте само PNG, GIF, BMP или JPG датотеке.",sign:"Деда Мраз 1 km",scene:"Северни пол са кућом Деда Мраза, санкама и дванаест ирваса"},
+    hi: {languageLabel:"भाषा",pageHeading:"क्रिसमस की शुभकामनाएँ",flow:"क्रिसमस और नववर्ष की हार्दिक शुभकामनाएँ – रॉबर्ट और पत्रिज्या की ओर से",upload1:"चित्र 1 अपलोड करें",upload2:"चित्र 2 अपलोड करें",dropHint:"यहाँ क्लिक करें या चित्र खींचकर छोड़ें",remove1:"चित्र 1 हटाएँ",remove2:"चित्र 2 हटाएँ",invalid:"कृपया केवल PNG, GIF, BMP या JPG फ़ाइलें अपलोड करें।",sign:"सांता क्लॉज़ 1 किमी",scene:"सांता क्लॉज़ के घर, स्लेज और बारह रेनडियर के साथ उत्तरी ध्रुव"},
+    zh: {languageLabel:"语言",pageHeading:"圣诞快乐",flow:"圣诞快乐，新年快乐 – 罗伯特和帕特里夏敬上",upload1:"上传图片 1",upload2:"上传图片 2",dropHint:"点击此处或将图片拖到这里",remove1:"删除图片 1",remove2:"删除图片 2",invalid:"请仅上传 PNG、GIF、BMP 或 JPG 文件。",sign:"圣诞老人 1 公里",scene:"北极圣诞老人之家、雪橇和十二只驯鹿"},
+    ja: {languageLabel:"言語",pageHeading:"メリークリスマス",flow:"メリークリスマス、そして良いお年を – ロバートとパトリツィアより",upload1:"画像1をアップロード",upload2:"画像2をアップロード",dropHint:"クリックするか、画像をここにドラッグしてください",remove1:"画像1を削除",remove2:"画像2を削除",invalid:"PNG、GIF、BMP、JPG形式のファイルのみアップロードできます。",sign:"サンタクロース 1 km",scene:"サンタクロースの家、そり、12頭のトナカイがいる北極"}
+  };
+
+  const greetingTranslations = {"cs": "Veselé Vánoce přejí Robert a Patrycja", "de": "Frohe Weihnachten wünschen Robert und Patrycja", "et": "Häid jõule soovivad Robert ja Patrycja", "en": "Merry Christmas from Robert and Patrycja", "es": "Feliz Navidad les desean Robert y Patrycja", "fr": "Joyeux Noël vous souhaitent Robert et Patrycja", "el": "Καλά Χριστούγεννα εύχονται ο Robert και η Patrycja", "hr": "Sretan Božić žele Robert i Patrycja", "it": "Buon Natale da Robert e Patrycja", "lt": "Linksmų Kalėdų linki Robertas ir Patrycja", "lv": "Priecīgus Ziemassvētkus novēl Robert un Patrycja", "nl": "Vrolijk kerstfeest wensen Robert en Patrycja", "pl": "Wesołych Świąt życzą Robert i Patrycja", "pt": "Feliz Natal desejam Robert e Patrycja", "sq": "Gëzuar Krishtlindjet ju urojnë Robert dhe Patrycja", "sl": "Vesel božič želita Robert in Patrycja", "sk": "Veselé Vianoce prajú Robert a Patrycja", "tr": "Robert ve Patrycja'dan Mutlu Noeller", "ru": "С Рождеством поздравляют Роберт и Патриция", "sr": "Срећан Божић желе Роберт и Патриција", "hi": "रॉबर्ट और पत्रिज्या की ओर से क्रिसमस की शुभकामनाएँ", "zh": "罗伯特和帕特里夏祝您圣诞快乐", "ja": "ロバートとパトリツィアよりメリークリスマス"};
+  const locationTranslations = {"cs": ["Kde kdo je?", "prarodiče sedí na lavičce před domem", "bruslí před domem Roberta a Patrycji", "pozorují dění u jezera", "Bruslí a účastní se koulovačky (Snowball)."], "de": ["Wer ist wo?", "Die Großeltern sitzen auf einer Bank vor dem Haus.", "Sie laufen Schlittschuh vor dem Haus von Robert und Patrycja.", "Sie beobachten das Geschehen am See.", "Schlittschuhlaufen und Schneeballschlacht (Snowball)."], "et": ["Kes kus on?", "Vanavanemad istuvad maja ees pingil.", "Uisutavad Roberti ja Patrycja maja ees.", "Vaatlevad järve ääres.", "Uisutavad ja peavad lumesõda (Snowball)."], "en": ["Where is everyone?", "The grandparents are sitting on a bench in front of the house.", "Ice skating in front of Robert and Patrycja's house.", "Watching by the lake.", "Ice skating and having a snowball fight (Snowball)."], "es": ["¿Dónde está cada uno?", "Los abuelos están sentados en un banco delante de la casa.", "Patinan sobre hielo delante de la casa de Robert y Patrycja.", "Observan junto al lago.", "Patinan y participan en una guerra de bolas de nieve (Snowball)."], "fr": ["Qui est où ?", "Les grands-parents sont assis sur un banc devant la maison.", "Ils patinent devant la maison de Robert et Patrycja.", "Ils observent au bord du lac.", "Ils patinent et font une bataille de boules de neige (Snowball)."], "el": ["Πού βρίσκεται ο καθένας;", "Οι παππούδες κάθονται σε ένα παγκάκι μπροστά από το σπίτι.", "Κάνουν πατινάζ μπροστά από το σπίτι του Robert και της Patrycja.", "Παρατηρούν δίπλα στη λίμνη.", "Κάνουν πατινάζ και παίζουν χιονοπόλεμο (Snowball)."], "hr": ["Tko je gdje?", "Baka i djed sjede na klupi ispred kuće.", "Klizaju ispred kuće Roberta i Patrycje.", "Promatraju uz jezero.", "Klizaju se i sudjeluju u grudanju (Snowball)."], "it": ["Dove si trova ciascuno?", "I nonni sono seduti su una panchina davanti alla casa.", "Pattinano davanti alla casa di Robert e Patrycja.", "Osservano vicino al lago.", "Pattinano e fanno una battaglia a palle di neve (Snowball)."], "lt": ["Kas kur yra?", "Seneliai sėdi ant suoliuko priešais namą.", "Čiuožinėja priešais Roberto ir Patrycjos namą.", "Stebi nuo ežero pakrantės.", "Čiuožinėja ir žaidžia sniego gniūžčių mūšį (Snowball)."], "lv": ["Kur kurš atrodas?", "Vecvecāki sēž uz soliņa mājas priekšā.", "Slido Roberta un Patrycjas mājas priekšā.", "Vēro notiekošo pie ezera.", "Slido un piedalās sniega kaujā (Snowball)."], "nl": ["Wie is waar?", "De grootouders zitten op een bankje voor het huis.", "Ze schaatsen voor het huis van Robert en Patrycja.", "Ze kijken toe bij het meer.", "Schaatsen en een sneeuwballengevecht houden (Snowball)."], "pl": ["Gdzie kto jest?", "Babcia i dziadek siedzą na ławce przed domem.", "Jeżdżą na łyżwach przed domem Roberta i Patrycji.", "Obserwują przed jeziorem.", "Na łyżwach – bitwa na śnieżki (Snowball)."], "pt": ["Onde está cada um?", "Os avós estão sentados num banco em frente à casa.", "Patinam em frente à casa de Robert e Patrycja.", "Observam junto ao lago.", "Patinam e fazem uma batalha de bolas de neve (Snowball)."], "sq": ["Kush ku ndodhet?", "Gjyshërit janë ulur në një stol përpara shtëpisë.", "Patinojnë përpara shtëpisë së Robertit dhe Patrycjas.", "Vëzhgojnë pranë liqenit.", "Patinojnë dhe bëjnë luftë me topa bore (Snowball)."], "sl": ["Kdo je kje?", "Stara starša sedita na klopi pred hišo.", "Drsajo pred hišo Roberta in Patrycje.", "Opazujejo ob jezeru.", "Drsajo in se kepajo (Snowball)."], "sk": ["Kto je kde?", "Starí rodičia sedia na lavičke pred domom.", "Korčuľujú sa pred domom Roberta a Patrycje.", "Pozorujú dianie pri jazere.", "Korčuľujú sa a guľujú sa (Snowball)."], "tr": ["Herkes nerede?", "Büyükanne ve büyükbaba evin önündeki bankta oturuyor.", "Robert ve Patrycja'nın evinin önünde buz pateni yapıyorlar.", "Göl kenarında izliyorlar.", "Buz pateni yapıyor ve kartopu savaşı yapıyorlar (Snowball)."], "ru": ["Кто где находится?", "Бабушка и дедушка сидят на скамейке перед домом.", "Катаются на коньках перед домом Роберта и Патриции.", "Наблюдают у озера.", "Катаются на коньках и играют в снежки (Snowball)."], "sr": ["Ко је где?", "Бака и дека седе на клупи испред куће.", "Клизају се испред куће Роберта и Патриције.", "Посматрају поред језера.", "Клизају се и учествују у грудвању (Snowball)."], "hi": ["सब लोग कहाँ हैं?", "दादा-दादी घर के सामने बेंच पर बैठे हैं।", "रॉबर्ट और पत्रिज्या के घर के सामने आइस स्केटिंग कर रहे हैं।", "झील के पास से देख रहे हैं।", "आइस स्केटिंग और स्नोबॉल लड़ाई कर रहे हैं (Snowball)।"], "zh": ["大家在哪里？", "祖父母坐在房子前面的长椅上。", "在罗伯特和帕特里夏的房子前滑冰。", "在湖边观看。", "滑冰并进行打雪仗（Snowball）。"], "ja": ["みんなはどこ？", "祖父母は家の前のベンチに座っています。", "ロバートとパトリツィアの家の前でスケートをしています。", "湖の前で見守っています。", "スケートをしながら雪合戦をしています（Snowball）。"]};
+
+  const langSelect = document.getElementById("languageSelect");
+  const zoom = document.getElementById("zoomRange");
+  const zoomValue = document.getElementById("zoomValue");
+  const flow = document.getElementById("flowtextText");
+
+  function setLanguage(code) {
+    const t = translations[code] || translations.pl;
+    document.documentElement.lang = code;
+    document.title = t.pageHeading + " – " + t.scene;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key]) el.textContent = t[key];
+    });
+    document.getElementById("greetingTitle").textContent = greetingTranslations[code] || greetingTranslations.pl;
+    const loc = locationTranslations[code] || locationTranslations.pl;
+    document.getElementById("familyLocationsTitle").textContent = loc[0];
+    document.querySelectorAll("[data-location-kind]").forEach(el => {
+      const kind = el.dataset.locationKind;
+      const index = kind === "grandparents" ? 1 : kind === "skating" ? 2 : kind === "watching" ? 3 : 4;
+      el.textContent = loc[index];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      const key = el.dataset.i18nAria;
+      if (t[key]) el.setAttribute("aria-label", t[key]);
+    });
+    flow.textContent = t.flow;
+    document.querySelectorAll(".rahmen").forEach((frame, index) => {
+      const img = frame.querySelector("img");
+      img.alt = index === 0 ? t.upload1 : t.upload2;
+    });
+    window.christmasInvalidMessage = t.invalid;
+    document.getElementById("signText").textContent = t.sign;
+    document.getElementById("szene").setAttribute("aria-label", t.scene);
+    langSelect.setAttribute("aria-label", t.languageLabel);
+  }
+
+  function setZoom(value) {
+    const percent = Number(value);
+    const fontSize = 8 + (percent - 1) * (22 / 99);
+    document.documentElement.style.setProperty("--flow-font-size", fontSize + "px");
+    zoomValue.textContent = percent + "%";
+  }
+
+  langSelect.addEventListener("change", () => {
+    localStorage.setItem("christmas-wishes-language", langSelect.value);
+    setLanguage(langSelect.value);
+  });
+  zoom.addEventListener("input", () => setZoom(zoom.value));
+
+  const savedLanguage = localStorage.getItem("christmas-wishes-language") || "pl";
+  langSelect.value = translations[savedLanguage] ? savedLanguage : "pl";
+  setLanguage(langSelect.value);
+  setZoom(zoom.value);
+})();
+</script>
+
+</body>
+</html>
